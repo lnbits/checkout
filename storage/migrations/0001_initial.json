@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "operations": [
+    {
+      "op": "create_table",
+      "table": "charges",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "wallet_id",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "work",
+          "type": "string"
+        },
+        {
+          "name": "checked_at",
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "op": "create_table",
+      "table": "preferences",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "scope",
+          "type": "string"
+        },
+        {
+          "name": "network",
+          "type": "string"
+        },
+        {
+          "name": "mempool_url",
+          "type": "string"
+        },
+        {
+          "name": "webhook_method",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "op": "create_table",
+      "table": "themes",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "scope",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "custom_css",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "op": "create_table",
+      "table": "addresses",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "charge_id",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

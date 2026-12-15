@@ -1,0 +1,432 @@
+{
+  "id": "checkout",
+  "name": "Checkout",
+  "short_description": "Accept Lightning and on-chain payments on a hosted checkout page.",
+  "tile": "/ext-assets/checkout/assets/icon.png",
+  "version": "0.1.0",
+  "min_lnbits_version": "1.7.1",
+  "extension_type": "wasm",
+  "contributors": [
+    {
+      "name": "motorina0",
+      "uri": "https://github.com/motorina0",
+      "role": "Contributor"
+    },
+    {
+      "name": "benarc",
+      "uri": "https://github.com/benarc",
+      "role": "Developer"
+    },
+    {
+      "name": "talvasconcelos",
+      "uri": "https://github.com/talvasconcelos",
+      "role": "Developer"
+    },
+    {
+      "name": "dni",
+      "uri": "https://github.com/dni",
+      "role": "Developer"
+    }
+  ],
+  "license": "MIT",
+  "wasm": {
+    "module": "wasm/checkout.wasm",
+    "wit": "wasm/checkout.wit",
+    "world": "checkout",
+    "exports": [
+      {
+        "name": "enabled",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "list-wallets",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "onchain-wallets",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "watch-wallets",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "charges",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "create-charge",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "public-charge",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "charge",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "refresh",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "resend",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "delete-charge",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "public-settings",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "settings",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "save-settings",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "reset-settings",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "themes",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "create-theme",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "update-theme",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "delete-theme",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "record-payment",
+        "visibility": "event",
+        "sync": true
+      },
+      {
+        "name": "recover",
+        "visibility": "event",
+        "sync": true
+      }
+    ]
+  },
+  "events": {
+    "onInvoicePaid": "record-payment"
+  },
+  "ui_routes": [
+    {
+      "path": "/checkout",
+      "entrypoint": "ui/index.html",
+      "auth": "user"
+    },
+    {
+      "path": "/checkout/{charge_id}",
+      "auth": "public",
+      "entrypoint": "ui/index.html",
+      "path_params": {
+        "charge_id": "charge_id"
+      }
+    }
+  ],
+  "api_routes": [
+    {
+      "method": "GET",
+      "path": "/enabled",
+      "export": "enabled",
+      "auth": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/wallets",
+      "export": "list-wallets",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/onchain-wallets",
+      "export": "onchain-wallets",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/watchonly",
+      "export": "watch-wallets",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/charges",
+      "export": "charges",
+      "auth": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/charge",
+      "export": "create-charge",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/charge/public/{charge_id}",
+      "export": "public-charge",
+      "auth": "public",
+      "path_params": {
+        "charge_id": "charge_id"
+      },
+      "ownerContext": {
+        "table": "charges",
+        "idParam": "charge_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/charge/balance/{charge_id}",
+      "export": "charge",
+      "auth": "user",
+      "path_params": {
+        "charge_id": "charge_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/charge/{charge_id}",
+      "export": "charge",
+      "auth": "user",
+      "path_params": {
+        "charge_id": "charge_id"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/charge/balance/{charge_id}",
+      "export": "refresh",
+      "auth": "user",
+      "path_params": {
+        "charge_id": "charge_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/charge/webhook/{charge_id}",
+      "export": "resend",
+      "auth": "user",
+      "path_params": {
+        "charge_id": "charge_id"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/charge/{charge_id}",
+      "export": "delete-charge",
+      "auth": "user",
+      "path_params": {
+        "charge_id": "charge_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/settings/public",
+      "export": "public-settings",
+      "auth": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/settings",
+      "export": "settings",
+      "auth": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/settings",
+      "export": "save-settings",
+      "auth": "admin"
+    },
+    {
+      "method": "DELETE",
+      "path": "/settings",
+      "export": "reset-settings",
+      "auth": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/themes",
+      "export": "themes",
+      "auth": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/themes",
+      "export": "create-theme",
+      "auth": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/themes/{css_id}",
+      "export": "update-theme",
+      "auth": "admin",
+      "path_params": {
+        "css_id": "css_id"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/themes/{css_id}",
+      "export": "delete-theme",
+      "auth": "admin",
+      "path_params": {
+        "css_id": "css_id"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "id": "ext.storage.read",
+      "description": "Read charges, reservations, settings and themes."
+    },
+    {
+      "id": "ext.storage.write",
+      "description": "Record reservations, charges, settings and delivery outcomes."
+    },
+    {
+      "id": "ext.storage.transaction",
+      "description": "Commit charge transitions and webhook claims atomically."
+    },
+    {
+      "id": "ext.storage.read_public",
+      "description": "Read approved global settings and themes in merchant checkouts.",
+      "policies": [
+        {
+          "table_name": "preferences",
+          "source_id_field": "scope",
+          "public_fields": [
+            "network",
+            "mempool_url",
+            "webhook_method"
+          ]
+        },
+        {
+          "table_name": "themes",
+          "source_id_field": "scope",
+          "public_fields": [
+            "id",
+            "title",
+            "custom_css"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet.list",
+      "description": "Select owned Lightning and core Bitcoin wallets."
+    },
+    {
+      "id": "utils.basic",
+      "description": "Check invoice details and convert fiat to sats using LNbits rates."
+    },
+    {
+      "id": "wallet.create_invoice_public",
+      "description": "Issue a Lightning invoice against a saved charge.",
+      "policies": [
+        {
+          "table": "charges",
+          "wallet_field": "wallet_id"
+        }
+      ]
+    },
+    {
+      "id": "wallet.invoice_status",
+      "description": "Reconcile incoming payments for the original charge and wallet."
+    },
+    {
+      "id": "onchain.receive",
+      "description": "Reserve one fresh core address for a charge."
+    },
+    {
+      "id": "onchain.payments.read",
+      "description": "Confirm the amount received on the reserved address."
+    },
+    {
+      "id": "extension.api.request",
+      "policies": [
+        {
+          "id": "watchonly",
+          "access": [
+            "read"
+          ]
+        }
+      ],
+      "description": "Discover Watchonly wallets and request a fresh address for the signed-in user."
+    },
+    {
+      "id": "http.request",
+      "policies": [
+        {
+          "host": "https://mempool.space"
+        }
+      ],
+      "description": "Check Watchonly address transactions and deliver webhooks to approved HTTPS origins."
+    },
+    {
+      "id": "scheduler.user",
+      "description": "Reconcile pending payments and deliver queued webhooks every minute.",
+      "policies": [
+        {
+          "handler": "recover",
+          "cron_expression": "* * * * *",
+          "timezone": "UTC",
+          "max_jobs_per_user": 1
+        }
+      ]
+    },
+    {
+      "id": "websocket.publish",
+      "description": "Signal checkout state changes without sharing payment details.",
+      "policies": [
+        {
+          "max_messages_per_second": 20
+        }
+      ]
+    },
+    {
+      "id": "websocket.subscribe",
+      "description": "Refresh the checkout on a change notification."
+    }
+  ],
+  "tags": [
+    "Merchant",
+    "Payments",
+    "BIP21"
+  ],
+  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. Released 1.7.1 lacks required wallet and transaction methods."
+}

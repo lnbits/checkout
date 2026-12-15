@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "tables": {
+    "charges": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "wallet_id",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "work",
+          "type": "string"
+        },
+        {
+          "name": "checked_at",
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "type": "integer"
+        }
+      ]
+    },
+    "preferences": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "scope",
+          "type": "string"
+        },
+        {
+          "name": "network",
+          "type": "string"
+        },
+        {
+          "name": "mempool_url",
+          "type": "string"
+        },
+        {
+          "name": "webhook_method",
+          "type": "string"
+        }
+      ]
+    },
+    "themes": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "scope",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "custom_css",
+          "type": "string"
+        }
+      ]
+    },
+    "addresses": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "charge_id",
+          "type": "string"
+        }
+      ]
+    }
+  }
+}
