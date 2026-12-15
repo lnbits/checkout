@@ -138,6 +138,11 @@
         "name": "recover",
         "visibility": "event",
         "sync": true
+      },
+      {
+        "name": "rate",
+        "visibility": "authenticated",
+        "sync": true
       }
     ]
   },
@@ -306,6 +311,15 @@
       "auth": "admin",
       "path_params": {
         "css_id": "css_id"
+      }
+    },
+    {
+      "auth": "user",
+      "method": "GET",
+      "path": "/rate/{currency}",
+      "export": "rate",
+      "path_params": {
+        "currency": "currency"
       }
     }
   ],

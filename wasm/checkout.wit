@@ -101,6 +101,7 @@ world checkout {
   import utils-currencies;
   import onchain;
   export enabled: func(input: string) -> string;
+  export rate: func(input: string) -> string;
   export list-wallets: func(input: string) -> string;
   export onchain-wallets: func(input: string) -> string;
   export watch-wallets: func(input: string) -> string;
