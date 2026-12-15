@@ -28,7 +28,7 @@
           >
             <q-tooltip v-text="$t('satspay.css_admin_only')"></q-tooltip>
           </q-btn>
-          <q-btn v-if="g.user.admin" unelevated color="primary" icon="settings" aria-label="Settings" @click="showSettings=true" class="float-right"></q-btn>
+          <q-btn v-if="g.user.admin" unelevated color="primary" icon="settings" aria-label="Settings" @click="showSettings=true" class="float-right checkout-settings"></q-btn>
         </q-card-section>
       </q-card>
 
@@ -48,7 +48,7 @@
                 debounce="300"
                 v-model="filter"
                 :placeholder="$t('satspay.search')"
-                class="float-right"
+                class="float-right checkout-settings"
               >
                 <template v-slot:append>
                   <q-icon name="search"></q-icon>

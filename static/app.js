@@ -144,7 +144,7 @@ return function render(_ctx, _cache) {
                       icon: "settings",
                       "aria-label": "Settings",
                       onClick: $event => (_ctx.showSettings=true),
-                      class: "float-right"
+                      class: "float-right checkout-settings"
                     }, null, 8 /* PROPS */, ["onClick"]))
                   : _createCommentVNode("v-if", true)
               ]),
@@ -172,7 +172,7 @@ return function render(_ctx, _cache) {
                       modelValue: _ctx.filter,
                       "onUpdate:modelValue": $event => ((_ctx.filter) = $event),
                       placeholder: _ctx.$t('satspay.search'),
-                      class: "float-right"
+                      class: "float-right checkout-settings"
                     }, {
                       append: _withCtx(() => [
                         _createVNode(_component_q_icon, { name: "search" })
@@ -765,14 +765,14 @@ return function render(_ctx, _cache) {
                       "onUpdate:modelValue": [$event => ((_ctx.formDialogCharge.data.currency) = $event), _ctx.updateFiatRate],
                       "display-value": _ctx.formDialogCharge.data.currency || 'satoshis',
                       label: _ctx.$t('satspay.currency'),
-                      hint: 
+                      hint:
                   _ctx.$t('satspay.converted_to_satoshis') +
                   ' ' +
                   (_ctx.formDialogCharge.data.currency &&
                   _ctx.fiatRates[_ctx.formDialogCharge.data.currency]
                     ? `Currently 1 ${_ctx.formDialogCharge.data.currency} = ${_ctx.fiatRates[_ctx.formDialogCharge.data.currency]} ${_ctx.g.denomination}`
                     : '')
-                
+
                     }, null, 8 /* PROPS */, ["options", "modelValue", "onUpdate:modelValue", "display-value", "label", "hint"])
                   ])
                 ]),
@@ -797,7 +797,7 @@ return function render(_ctx, _cache) {
                       "onUpdate:modelValue": $event => ((_ctx.formDialogCharge.data.currency_amount) = $event),
                       modelModifiers: { trim: true },
                       type: "number",
-                      label: 
+                      label:
               _ctx.$t('satspay.amount_currency', {
                 currency: _ctx.formDialogCharge.data.currency
               })
@@ -889,7 +889,7 @@ return function render(_ctx, _cache) {
                                 flat: "",
                                 dense: "",
                                 color: "primary",
-                                label: 
+                                label:
                   _ctx.selectedCoreWallet.status === 'setup'
                     ? _ctx.$t('satspay.setup_onchain_wallet')
                     : _ctx.$t('satspay.backup_onchain_wallet')
@@ -1041,7 +1041,7 @@ return function render(_ctx, _cache) {
                   _createVNode(_component_q_btn, {
                     unelevated: "",
                     color: "primary",
-                    disable: 
+                    disable:
                 _ctx.formDialogCharge.data.time == null ||
                 (_ctx.formDialogCharge.data.amount == null &&
                   _ctx.formDialogCharge.data.currency_amount == null) ||

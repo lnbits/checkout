@@ -13,4 +13,4 @@ for (const name of ['admin', 'public', 'qr']) {
 }
 for (const name of ['locale', 'admin', 'app'])
   source += read('dev/' + name + '.js') + '\n'
-writeFileSync('static/app.js', source.trimEnd() + '\n')
+writeFileSync('static/app.js', source.replace(/[ \t]+$/gm, '').trimEnd() + '\n')

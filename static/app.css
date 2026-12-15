@@ -42,3 +42,13 @@ canvas {
 .checkout-qr {
   height: 100%;
 }
+
+@media (max-width: 599px) {
+  .checkout-settings {
+    padding: 4px;
+    min-width: 32px;
+  }
+  #checkout > .row > div:first-child > .q-card:first-child .q-card__section {
+    display: flow-root;
+  }
+}
