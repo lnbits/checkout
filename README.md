@@ -1,8 +1,17 @@
 # Checkout
 
-A Rust WASM migration of [LNbits SatsPay Server](https://github.com/lnbits/satspay/tree/0c4b222ac940a9e3a72a8c4ff43c6b26cab8847e), with its MIT-licensed templates, translations, and icon. The local build targets fresh test installations only.
+A Rust WASM migration of [LNbits SatsPay Server](https://github.com/lnbits/satspay/tree/0c4b222ac940a9e3a72a8c4ff43c6b26cab8847e), with its MIT-licensed templates, translations, and icon. It supports Lightning, on-chain and combined BIP21 checkouts.
 
-**Release blocked.** Checkout needs [LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e](https://github.com/lnbits/lnbits/tree/e3a66e8035a8708cae1614312dadfe57cd26d21e). The numeric 1.7.1 manifest floor is insufficient. Released 1.7.1 lacks storage transactions and invoice status. Read the [compatibility findings](BLOCKERS.md) before testing. In particular, a Lightning invoice may remain payable after the checkout timer expires or expire before it does.
+**Unreleased development version.** Use a fresh, isolated test installation with FakeWallet. Checkout requires [LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e](https://github.com/lnbits/lnbits/tree/e3a66e8035a8708cae1614312dadfe57cd26d21e). The manifest lists 1.7.1, but released 1.7.1 lacks storage transactions and invoice status. There is no registry release or Python data import.
+
+## Missing features
+
+- **Lightning invoice expiry per charge.** The checkout timer hides the QR code. LNbits sets the signed invoice lifetime separately. In testing, a 15-minute charge produced a 60-minute invoice. Copied invoices can remain payable after timeout or expire early. Verify settlement through the authenticated charge API.
+- **Legacy WooCommerce integration.** The original plugin uses SatsPay paths and invoice-key authentication. A merchant client must use the Checkout routes and an LNbits account bearer token. Tests covered charge creation and status checks during webhook delivery. WordPress itself was not tested.
+- **Private explorers and live Watchonly updates.** Watchonly can poll an approved public HTTPS explorer manually or through a scheduled job that checks a batch each minute. Private endpoints and direct mempool WebSocket subscriptions are unavailable. Core Bitcoin wallets use fresh scan totals without transaction IDs.
+- **Custom styles and exports.** The sandbox supports a subset of CSS, copying SVG source and confirmed completion links. Arbitrary stylesheets, direct SVG downloads and automatic redirects are unavailable.
+
+See the [compatibility findings](BLOCKERS.md) for reproductions and the [verification checklist](CHECKLIST.md) for tested workflows.
 
 ![Checkout merchant dashboard](docs/merchant.png)
 ![Checkout on mobile](docs/checkout.png)
@@ -63,6 +72,6 @@ The tests install the actual ZIP into a disposable host, exercise two accounts a
 
 ## Release gate
 
-Resolve the [blockers](BLOCKERS.md), repeat parity tests and obtain green main CI before tagging `v0.1.0` on the verified commit. Tag CI installs the generated ZIP and passes that same ZIP and SHA256SUMS to the release job. Verify anonymous downloads and the hashes before considering registry submission. This local build is unpublished.
+Resolve the [blockers](BLOCKERS.md), repeat parity tests and obtain green main CI before tagging `v0.1.0` on the verified commit. Tag CI installs the generated ZIP and passes that same ZIP and SHA256SUMS to the release job. Verify anonymous downloads and the hashes before considering registry submission.
 
 The bridge and installer harness are adapted from [Sat Pool](https://github.com/lnbits/satpool) under the same [MIT license](LICENSE).
