@@ -148,6 +148,11 @@ fn chain(c: &Charge) -> Result<(u64, u64, Vec<String>)> {
 fn deliver(c: &mut Charge, retry: bool) -> Result<()> {
     let method = key(&settings(Value::Null)?, "webhook_method")?.to_owned();
     let mut payload = c.merchant()?;
+    // Do not change the body on retry or include previous delivery responses.
+    let mut extra: Value = serde_json::from_str(&c.request.extra).unwrap_or(json!({}));
+    extra["txids"] = json!(c.txids);
+    extra["payment_method"] = json!(c.method);
+    payload["extra"] = json!(extra.to_string());
     for name in [
         "webhook",
         "lnbitswallet",

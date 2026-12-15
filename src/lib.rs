@@ -14,20 +14,22 @@ fn parse<T: DeserializeOwned>(data: Value) -> Result<T> {
     serde_json::from_value(data).map_err(|_| "Invalid or missing parameters.")
 }
 
-fn run(input: String, f: fn(Value) -> Result) -> String {
+fn run(event: bool, input: String, f: fn(Value) -> Result) -> String {
     match serde_json::from_str::<Value>(&input)
         .map_err(|_| "Invalid JSON.")
         .and_then(f)
     {
-        Ok(data) => json!({"ok":true,"data":data}),
-        Err(error) => json!({"ok":false,"error":error}),
+        Ok(data) if event => json!({"ok":true,"data":data}),
+        Ok(data) => json!({"status":200,"body":data}),
+        Err(error) if event => json!({"ok":false,"error":error}),
+        Err(error) => json!({"status":400,"body":{"detail":error}}),
     }
     .to_string()
 }
 
 macro_rules! routes{
     ($($name:ident),*)=>{impl Guest for Extension{
-        $(fn $name(input:String)->String{ run(input,api::$name) })*
+        $(fn $name(input:String)->String{ run(matches!(stringify!($name),"record_payment"|"recover"),input,api::$name) })*
     }};
 }
 routes!(

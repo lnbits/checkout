@@ -37,27 +37,27 @@
       {
         "name": "enabled",
         "visibility": "public",
-        "sync": true
+        "sync": false
       },
       {
         "name": "list-wallets",
         "visibility": "authenticated",
-        "sync": true
+        "sync": false
       },
       {
         "name": "onchain-wallets",
         "visibility": "authenticated",
-        "sync": true
+        "sync": false
       },
       {
         "name": "watch-wallets",
         "visibility": "authenticated",
-        "sync": true
+        "sync": false
       },
       {
         "name": "charges",
         "visibility": "authenticated",
-        "sync": true
+        "sync": false
       },
       {
         "name": "create-charge",
@@ -67,12 +67,12 @@
       {
         "name": "public-charge",
         "visibility": "public",
-        "sync": true
+        "sync": false
       },
       {
         "name": "charge",
         "visibility": "authenticated",
-        "sync": true
+        "sync": false
       },
       {
         "name": "refresh",
@@ -92,12 +92,12 @@
       {
         "name": "public-settings",
         "visibility": "public",
-        "sync": true
+        "sync": false
       },
       {
         "name": "settings",
         "visibility": "authenticated",
-        "sync": true
+        "sync": false
       },
       {
         "name": "save-settings",
@@ -112,7 +112,7 @@
       {
         "name": "themes",
         "visibility": "authenticated",
-        "sync": true
+        "sync": false
       },
       {
         "name": "create-theme",
@@ -142,7 +142,7 @@
       {
         "name": "rate",
         "visibility": "authenticated",
-        "sync": true
+        "sync": false
       }
     ]
   },
@@ -169,37 +169,43 @@
       "method": "GET",
       "path": "/enabled",
       "export": "enabled",
-      "auth": "public"
+      "auth": "public",
+      "response_mode": "http"
     },
     {
       "method": "GET",
       "path": "/wallets",
       "export": "list-wallets",
-      "auth": "user"
+      "auth": "user",
+      "response_mode": "http"
     },
     {
       "method": "GET",
       "path": "/onchain-wallets",
       "export": "onchain-wallets",
-      "auth": "user"
+      "auth": "user",
+      "response_mode": "http"
     },
     {
       "method": "GET",
       "path": "/watchonly",
       "export": "watch-wallets",
-      "auth": "user"
+      "auth": "user",
+      "response_mode": "http"
     },
     {
       "method": "GET",
       "path": "/charges",
       "export": "charges",
-      "auth": "user"
+      "auth": "user",
+      "response_mode": "http"
     },
     {
       "method": "POST",
       "path": "/charge",
       "export": "create-charge",
-      "auth": "user"
+      "auth": "user",
+      "response_mode": "http"
     },
     {
       "method": "GET",
@@ -212,7 +218,8 @@
       "ownerContext": {
         "table": "charges",
         "idParam": "charge_id"
-      }
+      },
+      "response_mode": "http"
     },
     {
       "method": "GET",
@@ -221,7 +228,8 @@
       "auth": "user",
       "path_params": {
         "charge_id": "charge_id"
-      }
+      },
+      "response_mode": "http"
     },
     {
       "method": "GET",
@@ -230,7 +238,8 @@
       "auth": "user",
       "path_params": {
         "charge_id": "charge_id"
-      }
+      },
+      "response_mode": "http"
     },
     {
       "method": "PUT",
@@ -239,7 +248,8 @@
       "auth": "user",
       "path_params": {
         "charge_id": "charge_id"
-      }
+      },
+      "response_mode": "http"
     },
     {
       "method": "POST",
@@ -248,7 +258,8 @@
       "auth": "user",
       "path_params": {
         "charge_id": "charge_id"
-      }
+      },
+      "response_mode": "http"
     },
     {
       "method": "DELETE",
@@ -257,43 +268,50 @@
       "auth": "user",
       "path_params": {
         "charge_id": "charge_id"
-      }
+      },
+      "response_mode": "http"
     },
     {
       "method": "GET",
       "path": "/settings/public",
       "export": "public-settings",
-      "auth": "public"
+      "auth": "public",
+      "response_mode": "http"
     },
     {
       "method": "GET",
       "path": "/settings",
       "export": "settings",
-      "auth": "admin"
+      "auth": "admin",
+      "response_mode": "http"
     },
     {
       "method": "PUT",
       "path": "/settings",
       "export": "save-settings",
-      "auth": "admin"
+      "auth": "admin",
+      "response_mode": "http"
     },
     {
       "method": "DELETE",
       "path": "/settings",
       "export": "reset-settings",
-      "auth": "admin"
+      "auth": "admin",
+      "response_mode": "http"
     },
     {
       "method": "GET",
       "path": "/themes",
       "export": "themes",
-      "auth": "admin"
+      "auth": "admin",
+      "response_mode": "http"
     },
     {
       "method": "POST",
       "path": "/themes",
       "export": "create-theme",
-      "auth": "admin"
+      "auth": "admin",
+      "response_mode": "http"
     },
     {
       "method": "POST",
@@ -302,7 +320,8 @@
       "auth": "admin",
       "path_params": {
         "css_id": "css_id"
-      }
+      },
+      "response_mode": "http"
     },
     {
       "method": "DELETE",
@@ -311,7 +330,8 @@
       "auth": "admin",
       "path_params": {
         "css_id": "css_id"
-      }
+      },
+      "response_mode": "http"
     },
     {
       "auth": "user",
@@ -320,7 +340,8 @@
       "export": "rate",
       "path_params": {
         "currency": "currency"
-      }
+      },
+      "response_mode": "http"
     }
   ],
   "permissions": [

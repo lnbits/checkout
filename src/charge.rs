@@ -160,7 +160,7 @@ impl Charge {
         data["currency_amount"] = json!(r.currency_amount);
         data["lnbitswallet"] = json!(nullable(&r.lnbitswallet));
         data["onchainwallet"] = json!(nullable(&r.onchainwallet));
-        let mut extra: Value = serde_json::from_str(&r.extra).unwrap_or(json!({}));
+        let mut extra = json!({});
         extra["payment_method"] = json!(nullable(&self.method));
         extra["txids"] = json!(self.txids);
         if !self.delivery.is_empty() {

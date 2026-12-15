@@ -1,0 +1,44 @@
+
+    <div>
+      <div class="row justify-center q-mb-sm">
+        <div class="col text-center">
+          <span v-if="type == 'btc'" class="text-subtitle2">
+            Send
+            <strong><span v-text="chargeAmountBtc"></span> BTC</strong>
+            <span v-text="$t('satspay.send_btc_to_address')"></span>
+          </span>
+          <span
+            v-if="type == 'ln'"
+            class="text-subtitle2"
+            v-text="$t('satspay.pay_ln_invoice')"
+          ></span>
+          <span
+            v-if="type == 'uqr'"
+            class="text-subtitle2"
+            v-text="$t('satspay.scan_uqr')"
+          ></span>
+        </div>
+      </div>
+      <div class="row justify-center q-mb-sm">
+        <div class="col-all">
+          <a class="text-secondary cursor-pointer" @click="utils.copyText(href)">
+            <q-responsive :ratio="1" class="q-mx-md">
+              <div class="relative-position fit"><qrcode-vue ref="code" render-as="svg" :value="value" :size="380" :margin="3" level="M" class="checkout-qr rounded-borders"></qrcode-vue>
+              <q-icon class="checkout-logo" name="bolt" aria-hidden="true"></q-icon></div>
+            </q-responsive>
+          </a>
+        </div>
+      </div>
+      <div class="row items-center q-mt-lg">
+        <div class="col text-center">
+          <q-btn
+            outline
+            color="grey"
+            @click="utils.copyText(value)"
+            :label="$t('satspay.copy_address')"
+          ></q-btn>
+          <q-btn icon="content_copy" dense flat color="grey" @click="utils.copyText(value)" aria-label="Copy QR text"></q-btn>
+          <q-btn icon="code" dense flat color="grey" @click="copySvg" aria-label="Copy SVG"><q-tooltip>Copy SVG for saving</q-tooltip></q-btn>
+        </div>
+      </div>
+    </div>
