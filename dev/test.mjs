@@ -124,8 +124,8 @@ const wallet = wallets.wallets[0].id
 const merchant = (await http('/api/v1/auth')).wallets.find(w => w.id === wallet)
 const btc = (await call('/onchain-wallets'))[0]
 assert.equal(btc.status, 'ready')
-const watch = (await call('/watchonly'))[0]
-assert.deepEqual(Object.keys(watch).sort(), ['id', 'title'])
+// The fixture is a Python extension. The WASM host must reject it.
+await call('/watchonly', 'GET', undefined, owner, false)
 assert.deepEqual(await call('/onchain-wallets', 'GET', undefined, visitor), [])
 const defaults = await call('/settings')
 await call('/settings', 'PUT', {...defaults, network: 'Testnet4'}, owner, false)
@@ -175,8 +175,7 @@ const legacy = original
   ? await http('/satspay/api/v1/charge', 'POST', request, null, merchant.inkey)
   : null
 const inv = await call('/charge', 'POST', request)
-if (legacy)
-  await command('expiry:' + legacy.payment_hash + ':' + inv.payment_hash)
+await command('expiry:' + (legacy?.payment_hash || '') + ':' + inv.payment_hash)
 assert.equal((await publicRead(inv.id)).description, request.description)
 await call('/charge/' + inv.id, 'GET', undefined, visitor, false)
 assert.deepEqual(await call('/charges', 'GET', undefined, visitor), [])
@@ -195,7 +194,7 @@ if (legacy) {
   )
 }
 console.log(
-  'PASS guest, Watchonly, permissions, two-user access and public projection'
+  'PASS guest, Python Watchonly rejection, permissions, two-user access and public projection'
 )
 if (!process.env.API_ONLY)
   await screens({base, core, owner, original, legacy, inv, call})
@@ -292,20 +291,17 @@ assert.equal((await getCharge(one.id)).paid, true)
 console.log(
   'PASS two distinct reserved core addresses, stale-scan rejection, partial, zeroconf and confirmation'
 )
-const watchOrder = await call('/charge', 'POST', {
-  ...request,
+const fastOrder = await call('/charge', 'POST', {
+  ...onchain,
   lnbitswallet: null,
-  onchainwallet: watch.id,
   fasttrack: true
 })
-fault('pending')
-assert.equal((await refresh(watchOrder.id)).paid, false)
-assert.equal((await publicRead(watchOrder.id)).paid, true)
-fault('')
-assert.equal((await refresh(watchOrder.id)).paid, true)
-console.log(
-  'PASS Watchonly discovery and address, simulated mempool, fasttrack and confirmed payment'
-)
+await scan(fastOrder, 0, 100)
+assert.equal((await refresh(fastOrder.id)).paid, false)
+assert.equal((await publicRead(fastOrder.id)).paid, true)
+await scan(fastOrder, 100, 0)
+assert.equal((await refresh(fastOrder.id)).paid, true)
+console.log('PASS fasttrack display and confirmed merchant payment')
 
 const changed = await call('/themes/' + theme.css_id, 'POST', {
   title: 'Forest',

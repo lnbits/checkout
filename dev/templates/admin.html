@@ -513,6 +513,13 @@
             @click="createOnchainWallet"
           ></q-btn>
 
+          <q-btn
+            v-if="!walletLinks.length"
+            dense flat color="primary"
+            label="Load WASM Watchonly wallets"
+            @click="loadWatchonly"
+          ></q-btn>
+
           <div v-if="formDialogCharge.data.onchain">
             <q-select
               filled

@@ -70,6 +70,9 @@ impl Request {
         if r.lnbitswallet.is_empty() && r.onchainwallet.is_empty() {
             return Err("Select a receiving wallet.");
         }
+        if !r.lnbitswallet.is_empty() && r.time > 7 * 24 * 60 {
+            return Err("Lightning charges must expire within seven days.");
+        }
         if !r.onchainwallet.is_empty() {
             let id = r
                 .onchainwallet
