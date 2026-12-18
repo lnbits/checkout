@@ -127,7 +127,13 @@ pub fn create_charge(input: Value) -> Result {
         })?;
     }
     if !c.request.lnbitswallet.is_empty() {
-        let (hash, request, _) = invoice(&c.id, c.request.amount, "sat", &c.request.description)?;
+        let (hash, request, _) = invoice(
+            &c.id,
+            c.request.amount,
+            "sat",
+            &c.request.description,
+            (c.request.time * 60) as u32,
+        )?;
         c.payment_hash = hash;
         c.payment_request = request;
     }

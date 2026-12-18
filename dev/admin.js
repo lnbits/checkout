@@ -272,10 +272,16 @@ const admin = {
       }))
       this.coreOnchainWallets = chain.filter(w => w.network === this.network)
       this.coreOnchainWalletsLoaded = true
-      this.walletLinks = (await call('/watchonly').catch(() => [])).map(w => ({
-        id: w.id,
-        label: w.title
-      }))
+    },
+    async loadWatchonly() {
+      try {
+        this.walletLinks = (await call('/watchonly')).map(w => ({
+          id: w.id,
+          label: w.title
+        }))
+      } catch (e) {
+        error(e)
+      }
     },
     createOnchainWallet() {
       return openPage('/wallet')

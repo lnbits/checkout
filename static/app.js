@@ -57,10 +57,10 @@ const _hoisted_53 = { class: "col" }
 const _hoisted_54 = { key: 0 }
 const _hoisted_55 = { key: 1 }
 const _hoisted_56 = { class: "col" }
-const _hoisted_57 = { key: 3 }
+const _hoisted_57 = { key: 4 }
 const _hoisted_58 = ["textContent"]
 const _hoisted_59 = {
-  key: 5,
+  key: 6,
   class: "row"
 }
 const _hoisted_60 = { class: "col" }
@@ -859,6 +859,16 @@ return function render(_ctx, _cache) {
                       onClick: _ctx.createOnchainWallet
                     }, null, 8 /* PROPS */, ["label", "onClick"]))
                   : _createCommentVNode("v-if", true),
+                (!_ctx.walletLinks.length)
+                  ? (_openBlock(), _createBlock(_component_q_btn, {
+                      key: 3,
+                      dense: "",
+                      flat: "",
+                      color: "primary",
+                      label: "Load WASM Watchonly wallets",
+                      onClick: _ctx.loadWatchonly
+                    }, null, 8 /* PROPS */, ["onClick"]))
+                  : _createCommentVNode("v-if", true),
                 (_ctx.formDialogCharge.data.onchain)
                   ? (_openBlock(), _createElementBlock("div", _hoisted_57, [
                       _createVNode(_component_q_select, {
@@ -976,7 +986,7 @@ return function render(_ctx, _cache) {
                   : _createCommentVNode("v-if", true),
                 (_ctx.formDialogCharge.data.lnbits)
                   ? (_openBlock(), _createBlock(_component_q_select, {
-                      key: 4,
+                      key: 5,
                       filled: "",
                       dense: "",
                       "emit-value": "",
@@ -2573,10 +2583,16 @@ const admin = {
       }))
       this.coreOnchainWallets = chain.filter(w => w.network === this.network)
       this.coreOnchainWalletsLoaded = true
-      this.walletLinks = (await call('/watchonly').catch(() => [])).map(w => ({
-        id: w.id,
-        label: w.title
-      }))
+    },
+    async loadWatchonly() {
+      try {
+        this.walletLinks = (await call('/watchonly')).map(w => ({
+          id: w.id,
+          label: w.title
+        }))
+      } catch (e) {
+        error(e)
+      }
     },
     createOnchainWallet() {
       return openPage('/wallet')

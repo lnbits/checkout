@@ -31,6 +31,15 @@ fn rejects_incomplete_and_malformed_charges() {
     }
 }
 #[test]
+fn lightning_duration_respects_signed_expiry_limits() {
+    for minutes in [1, 15, 10_080, 10_081] {
+        let mut v = json!({"amount":1,"description":"Tea","time":minutes,"onchainwallet":"core:a"});
+        assert!(Request::validate(v.clone()).is_ok());
+        v["lnbitswallet"] = json!("w");
+        assert_eq!(Request::validate(v).is_ok(), minutes <= 10_080);
+    }
+}
+#[test]
 fn fiat_rounds_even_and_rejects_dust() {
     let mut req=Request::validate(json!({"description":"Tea","currency":"eur","currency_amount":"1.25","time":"5","lnbitswallet":"w"})).unwrap();
     assert_eq!(req.currency, "EUR");

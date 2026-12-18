@@ -229,11 +229,18 @@ async def run_tests(base):
                 continue
             raise AssertionError("Private request allowed")
         for model in (CreateInvoiceRequest, CreateInvoicePublicRequest):
-            assert "expiry" not in model.model_fields
+            assert "expiry" in model.model_fields
         print(
-            "BLOCKED private mempool access in both schemes, no BOLT11 expiry in either WIT creation model",
+            "PASS private explorers rejected and invoice lifetime supported",
             flush=True,
         )
+        # Keep legacy SatsPay comparison captures offline.
+        @asynccontextmanager
+        async def offline_socket(*args, **kwargs):
+            await asyncio.Event().wait()
+            yield
+
+        safe_http.safe_websocket = offline_socket
         for name in (["watchonly", "satspay"] if ORIGINAL else ["watchonly"]):
             original = (
                 (await api.get(manager + "/" + name + "/releases"))
@@ -382,19 +389,16 @@ async def run_tests(base):
                 await dispatch_wasm_schedule(jobs.data[0])
             elif action.startswith("expiry:"):
                 _, hash1, hash2 = action.split(":")
-                legacy = decode(
-                    (await get_standalone_payment(hash1, incoming=True)).bolt11
-                )
+                if hash1:
+                    legacy = decode(
+                        (await get_standalone_payment(hash1, incoming=True)).bolt11
+                    )
+                    assert legacy.expiry == 900
                 guest = decode(
                     (await get_standalone_payment(hash2, incoming=True)).bolt11
                 )
-                print(
-                    "BOLT11 expiry in seconds, requested 900, Python",
-                    legacy.expiry,
-                    "WASM",
-                    guest.expiry,
-                    flush=True,
-                )
+                assert guest.expiry == 900
+                print("PASS 900-second signed Lightning invoice", flush=True)
             else:
                 invoice = await get_standalone_payment(action, incoming=True)
                 assert invoice and invoice.success
