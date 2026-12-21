@@ -3,7 +3,7 @@
   "name": "Checkout",
   "short_description": "Accept Lightning and on-chain payments on a hosted checkout page.",
   "tile": "/ext-assets/checkout/assets/icon.png",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "min_lnbits_version": "1.8.0-rc1",
   "extension_type": "wasm",
   "contributors": [
