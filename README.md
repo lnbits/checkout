@@ -2,7 +2,7 @@
 
 A Rust WASM migration of [LNbits SatsPay Server](https://github.com/lnbits/satspay/tree/0c4b222ac940a9e3a72a8c4ff43c6b26cab8847e), with its MIT-licensed templates, translations, and icon. It supports Lightning, on-chain and combined BIP21 checkouts.
 
-**Unreleased development version.** Use a fresh, isolated test installation with FakeWallet. Checkout requires [LNbits dev 8cb59c1d92a57280687e5729b7a15babe443eef2](https://github.com/lnbits/lnbits/tree/8cb59c1d92a57280687e5729b7a15babe443eef2). The API supports Lightning durations of 1 to 10,080 minutes. The form caps entry at 1,440 minutes. The signed invoice uses the requested duration. There is no registry release or Python data import.
+**Development prerelease v0.2.0.** Use a fresh, isolated test installation with FakeWallet. Checkout requires [LNbits dev 1e19454393f2f3b8479ec2decd1e1ff636c20ea8](https://github.com/lnbits/lnbits/tree/1e19454393f2f3b8479ec2decd1e1ff636c20ea8). The API supports Lightning durations of 1 to 10,080 minutes. The form caps entry at 1,440 minutes. The signed invoice uses the requested duration. Python data is not imported.
 
 ## Missing features
 
@@ -77,6 +77,6 @@ The tests install the actual ZIP into a disposable host, exercise two accounts a
 
 ## Release gate
 
-Resolve the [blockers](BLOCKERS.md), repeat parity tests and obtain green main CI before tagging `v0.1.0` on the verified commit. Tag CI installs the generated ZIP and passes that same ZIP and SHA256SUMS to the release job. Verify anonymous downloads and the hashes before considering registry submission.
+Use the preview workflow on the verified main commit for development prereleases. Resolve the [blockers](BLOCKERS.md) before a stable release. Tag CI installs the generated ZIP and passes that same ZIP and SHA256SUMS to the release job. Verify anonymous downloads and the hashes before considering registry submission.
 
 The bridge and installer harness are adapted from [Sat Pool](https://github.com/lnbits/satpool) under the same [MIT license](LICENSE).
