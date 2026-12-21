@@ -2,4 +2,4 @@
 
 Rust WASM migration of [LNbits SatsPay Server](https://github.com/lnbits/satspay). Requires LNbits dev 8cb59c1d92a57280687e5729b7a15babe443eef2. Released 1.7.1 is incompatible. Fresh installations only.
 
-Release is on hold for caller and explorer compatibility. See BLOCKERS.md.
+Development prerelease. Caller and explorer compatibility remains limited. See BLOCKERS.md.
