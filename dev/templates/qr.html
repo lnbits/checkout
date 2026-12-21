@@ -20,16 +20,16 @@
         </div>
       </div>
       <div class="row justify-center q-mb-sm">
-        <div class="col-all">
+        <div class="col-12 checkout-code">
           <a class="text-secondary cursor-pointer" @click="utils.copyText(href)">
-            <q-responsive :ratio="1" class="q-mx-md">
-              <div class="relative-position fit"><qrcode-vue ref="code" render-as="svg" :value="value" :size="380" :margin="3" level="M" class="checkout-qr rounded-borders"></qrcode-vue>
+            <q-responsive :ratio="1" class="q-ma-md">
+              <div class="relative-position fit"><qrcode-vue ref="code" render-as="svg" :value="value" :size="380" :margin="4" level="M" class="checkout-qr rounded-borders"></qrcode-vue>
               <q-icon class="checkout-logo" name="bolt" aria-hidden="true"></q-icon></div>
             </q-responsive>
           </a>
         </div>
       </div>
-      <div class="row items-center q-mt-lg">
+      <div class="row items-center q-mt-sm">
         <div class="col text-center">
           <q-btn
             outline
@@ -37,8 +37,15 @@
             @click="utils.copyText(value)"
             :label="$t('satspay.copy_address')"
           ></q-btn>
-          <q-btn icon="content_copy" dense flat color="grey" @click="utils.copyText(value)" aria-label="Copy QR text"></q-btn>
-          <q-btn icon="code" dense flat color="grey" @click="copySvg" aria-label="Copy SVG"><q-tooltip>Copy SVG for saving</q-tooltip></q-btn>
+          <q-btn dense flat icon="download" color="grey" aria-label="Export QR">
+            <q-menu auto-close>
+              <q-list>
+                <q-item clickable @click="download('png')"><q-item-section>PNG</q-item-section></q-item>
+                <q-item clickable @click="download('pdf')"><q-item-section>PDF</q-item-section></q-item>
+                <q-item clickable @click="copySvg"><q-item-section>Copy SVG</q-item-section></q-item>
+              </q-list>
+            </q-menu>
+          </q-btn>
         </div>
       </div>
     </div>

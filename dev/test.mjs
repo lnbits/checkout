@@ -177,6 +177,28 @@ const legacy = original
 const inv = await call('/charge', 'POST', request)
 await command('expiry:' + (legacy?.payment_hash || '') + ':' + inv.payment_hash)
 assert.equal((await publicRead(inv.id)).description, request.description)
+const qrUrl = (id, kind, format) =>
+  base + endpoint + '/charge/qr/' + id + '/' + kind + '/' + format
+const download = await fetch(qrUrl(inv.id, 'ln', 'png'))
+assert.equal(download.status, 200)
+assert.equal(download.headers.get('content-type'), 'image/png')
+assert.equal(
+  download.headers.get('content-disposition'),
+  'attachment; filename="checkout-ln.png"'
+)
+const png = new Uint8Array(await download.arrayBuffer())
+assert.deepEqual([...png.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10])
+assert.equal((await fetch(qrUrl(inv.id, 'btc', 'png'))).status, 400)
+const pdf = await fetch(qrUrl(inv.id, 'ln', 'pdf'))
+assert.equal(pdf.status, 200)
+assert.equal(pdf.headers.get('content-type'), 'application/pdf')
+assert.equal(
+  Buffer.from(await pdf.arrayBuffer())
+    .subarray(0, 5)
+    .toString(),
+  '%PDF-'
+)
+console.log('PASS payment QR attachment formats and unavailable payment method')
 await call('/charge/' + inv.id, 'GET', undefined, visitor, false)
 assert.deepEqual(await call('/charges', 'GET', undefined, visitor), [])
 assert.equal((await call('/charges?limit=1&offset=0')).length, 1)
@@ -233,6 +255,7 @@ else await checkoutPayment({base, core, invoice: fiat, pay})
 await command(fiat.payment_hash)
 await command('recover')
 assert.equal((await publicRead(fiat.id)).completelink, order.completelink)
+assert.equal((await fetch(qrUrl(fiat.id, 'ln', 'png'))).status, 400)
 assert.equal((await getCharge(fiat.id)).delivery, 'delivered')
 assert.equal(calls().length, 1)
 assert.equal(calls()[0][0], 'GET')

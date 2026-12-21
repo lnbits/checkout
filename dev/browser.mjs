@@ -191,6 +191,15 @@ export async function checkoutPayment({base, core, invoice, pay}) {
       rows.some(x => x.text === expected),
       'BIP21 QR must match the charge exactly'
     )
+    const file = await fetch(
+      base + '/api/v1/ext/checkout/charge/qr/' + invoice.id + '/uqr/png'
+    )
+    assert.equal(file.status, 200)
+    const exported = await zx.readBarcodesFromImageFile(await file.blob())
+    assert.ok(
+      exported.some(x => x.text === expected),
+      'BIP21 PNG must match the displayed payment'
+    )
     await frame.getByRole('tab', {name: /Lightning/i}).click()
     await page.waitForTimeout(450)
     await pay(invoice.payment_request)

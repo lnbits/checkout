@@ -1,6 +1,7 @@
 mod api;
 mod charge;
 mod host;
+mod qr;
 mod settlement;
 
 use serde::de::DeserializeOwned;
@@ -29,6 +30,12 @@ fn run(event: bool, input: String, f: fn(Value) -> Result) -> String {
 
 macro_rules! routes{
     ($($name:ident),*)=>{impl Guest for Extension{
+        fn download_qr(input: String) -> String {
+            match serde_json::from_str(&input).map_err(|_| "Invalid JSON.").and_then(qr::download) {
+                Ok(data) => data,
+                Err(error) => json!({"status":400,"body":{"detail":error}}),
+            }.to_string()
+        }
         $(fn $name(input:String)->String{ run(matches!(stringify!($name),"record_payment"|"recover"),input,api::$name) })*
     }};
 }
