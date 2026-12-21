@@ -107,6 +107,7 @@ world checkout {
   export watch-wallets: func(input: string) -> string;
   export charges: func(input: string) -> string;
   export create-charge: func(input: string) -> string;
+  export download-qr: func(input: string) -> string;
   export public-charge: func(input: string) -> string;
   export charge: func(input: string) -> string;
   export refresh: func(input: string) -> string;

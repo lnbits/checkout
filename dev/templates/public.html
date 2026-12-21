@@ -107,7 +107,7 @@
                 <q-icon
                   class="fit"
                   name="block"
-                  style="color: #ccc; font-size: 21.4em"
+                  style="color: #ccc; font-size: min(21em, 60vw)"
                 ></q-icon>
               </div>
               <div v-else class="text-center"><q-icon name="check" color="positive" class="fit" style="font-size: min(21em, 60vw)"></q-icon>
@@ -150,8 +150,9 @@
           <q-tab-panels v-model="tab" animated style="background: none">
             <q-tab-panel name="uqr">
               <div class="row justify-center q-mt-sm">
-                <div class="col-sm-10 col-md-8">
+                <div class="col-12 col-sm-10 col-md-8">
                   <satspay-show-qr
+                    :charge-id="charge.id"
                     :charge-amount="charge.amount"
                     :type="'uqr'"
                     :value="unifiedQR"
@@ -162,8 +163,9 @@
             </q-tab-panel>
             <q-tab-panel name="ln" v-if="charge.payment_request">
               <div class="row justify-center q-mt-sm">
-                <div class="col-sm-10 col-md-8">
+                <div class="col-12 col-sm-10 col-md-8">
                   <satspay-show-qr
+                    :charge-id="charge.id"
                     :charge-amount="charge.amount"
                     :type="'ln'"
                     :value="'LIGHTNING:' + charge.payment_request.toUpperCase()"
@@ -189,8 +191,9 @@
                 </div>
               </div>
               <div class="row justify-center q-mt-md">
-                <div class="col-sm-10 col-md-8">
+                <div class="col-12 col-sm-10 col-md-8">
                   <satspay-show-qr
+                    :charge-id="charge.id"
                     :charge-amount="charge.amount"
                     :type="'btc'"
                     :value="charge.onchainaddress"

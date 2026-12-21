@@ -8,7 +8,7 @@ A Rust WASM migration of [LNbits SatsPay Server](https://github.com/lnbits/satsp
 
 - **Legacy WooCommerce integration.** The original plugin uses SatsPay paths and invoice-key authentication. A merchant client must use the Checkout routes and an LNbits account bearer token. Tests covered charge creation and status checks during webhook delivery. WordPress itself was not tested.
 - **Watchonly** requires an enabled WASM implementation. Python Watchonly cannot be called from this host. Use a configured core Bitcoin wallet for on-chain payments. Select **Load WASM Watchonly wallets** only with an enabled, compatible WASM provider.
-- **Custom styles and exports.** The sandbox supports a subset of CSS, copying SVG source and confirmed completion links. Arbitrary stylesheets, direct SVG downloads and automatic redirects are unavailable.
+- **Sandbox limits.** Remote stylesheets and automatic redirects are unavailable. Use local themes and confirmed completion links. LNbits accepts QR downloads in PNG and PDF formats. Copy SVG source to save a vector version.
 
 See the [compatibility findings](BLOCKERS.md) for reproductions and the [verification checklist](CHECKLIST.md) for tested workflows.
 
@@ -25,7 +25,13 @@ Build the ZIP below. Use the clean manager test for a temporary FakeWallet insta
 4. **Zeroconf** counts unconfirmed funds toward settlement. **Fasttrack** can show completion to the customer before confirmation. Confirm the authenticated charge has `paid: true` before fulfillment. Consider the risk that a pending transaction can disappear.
 5. Under advanced options, select an administrator-created style, an HTTPS completion link and an optional webhook. Only use a webhook origin the instance administrator has explicitly approved. The parent prompts for confirmation before opening another tab.
 
-Admin styling supports bounded local CSS rules such as `#custom-css .text-h4 { color: #b94a28 }`. The renderer applies recognized foreground, background, font, spacing, border, alignment and shadow declarations to matching elements. Remote resources, imports, scriptable CSS, arbitrary style elements and nested rules are unsupported. The QR controls copy the payment payload or SVG source. The sandbox offers no general direct SVG file export.
+Admin styling supports bounded local CSS rules such as `#custom-css .text-h4 { color: #b94a28 }`. The renderer applies recognized foreground, background, font, spacing, border, alignment and shadow declarations to matching elements. Remote resources, imports, scriptable CSS, arbitrary style elements and nested rules are unsupported. Use Quasar colors such as `#custom-css { --q-primary: #2164ae }` to style controls. Themes follow payment tab and status changes. Direct customization of the QR graphic is disabled to keep it readable.
+
+## Export charges and payment codes
+
+- From the charges menu, choose **Export to CSV**. The parent quotes and escapes spreadsheet cells. More than 10,000 rows or 1 MiB of table data causes the export to split into numbered files. Cancel a confirmation to stop exporting. The webhook column records whether a webhook is set and omits the private URL.
+- On a public payment page, select a payment tab and use the download icon to save a PNG, print a PDF or copy standalone SVG source. Approve the new `ext.download` permission when installing or updating Checkout.
+- The public route `GET /api/v1/ext/checkout/charge/qr/{charge_id}/{kind}/{format}` regenerates the payment code from that charge. Use `ln`, `btc` or `uqr` and `png` or `pdf`. Only available methods of an active charge can be exported. A saved QR does not update when the charge settles or expires.
 
 ## API and payment handling
 

@@ -32,6 +32,7 @@ const utils = {
   }
 }
 function cashier(id, port) {
+  const theme = checkoutTheme()
   return {
     render: publicView,
     data: () => ({
@@ -68,41 +69,6 @@ function cashier(id, port) {
     },
     methods: {
       open: openPage,
-      // CSP permits applying individual style properties. Do not inject a stylesheet.
-      theme(css) {
-        if (!css || css === this.applied) return
-        this.applied = css
-        for (const [, selector, body] of css.matchAll(
-          /([^{}]+)\{([^{}]*)\}/g
-        )) {
-          let targets
-          try {
-            targets = document.querySelectorAll(selector.trim())
-          } catch {
-            continue
-          }
-          for (const target of targets) {
-            if (
-              !document.body.contains(target) ||
-              target.closest('.checkout-qr')
-            )
-              continue
-            for (const rule of body.split(';')) {
-              const split = rule.indexOf(':')
-              if (split < 1) continue
-              const name = rule.slice(0, split).trim()
-              const value = rule.slice(split + 1).trim()
-              if (
-                /^(?:color|background(?:-color)?|font(?:-size|-family|-weight|-style)?|border(?:-radius|-width|-color)?|margin|padding|box-shadow|text-shadow|text-align|line-height|letter-spacing|text-transform)$/.test(
-                  name
-                ) &&
-                CSS.supports(name, value)
-              )
-                target.style.setProperty(name, value)
-            }
-          }
-        }
-      },
       async poll() {
         if (this.busy) return
         this.busy = true
@@ -122,7 +88,7 @@ function cashier(id, port) {
           }
           this.charge = mapCharge(c)
           await this.$nextTick()
-          this.theme(c.style)
+          theme.apply(c.style)
           this.missing = false
         } catch {
           this.missing = !this.charge
@@ -137,6 +103,18 @@ function cashier(id, port) {
     },
     async mounted() {
       document.body.id = 'custom-css'
+      this.observer = new MutationObserver(records => {
+        if (
+          records.some(r =>
+            Array.from(r.addedNodes).some(n => n.nodeType === 1)
+          )
+        )
+          theme.apply(this.charge?.style)
+      })
+      this.observer.observe(document.querySelector('#checkout'), {
+        childList: true,
+        subtree: true
+      })
       port.addEventListener('message', this.changed)
       await this.poll()
       this.clock = setInterval(() => {
@@ -152,6 +130,8 @@ function cashier(id, port) {
       }).catch(error)
     },
     beforeUnmount() {
+      this.observer.disconnect()
+      theme.reset()
       clearInterval(this.timer)
       clearInterval(this.clock)
       clearTimeout(this.redirect)
@@ -173,11 +153,24 @@ async function start() {
   app.component('qrcode-vue', QrcodeVue.default)
   app.component('satspay-show-qr', {
     render: qrView,
-    props: ['chargeAmount', 'type', 'value', 'href'],
+    props: ['chargeId', 'chargeAmount', 'type', 'value', 'href'],
     data: () => ({utils}),
     methods: {
+      download(format) {
+        return call(
+          '/charge/qr/' +
+            encodeURIComponent(this.chargeId) +
+            '/' +
+            this.type +
+            '/' +
+            format
+        ).catch(error)
+      },
       copySvg() {
-        return utils.copyText(this.$refs.code.$el.outerHTML)
+        const svg = this.$refs.code.$el.cloneNode(true)
+        svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+        svg.removeAttribute('class')
+        return utils.copyText(svg.outerHTML)
       }
     },
     computed: {

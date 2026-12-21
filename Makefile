@@ -3,6 +3,7 @@ CARGO ?= cargo
 PYTHON ?= python3
 ID = checkout
 check:
+	node --test dev/presentation.test.mjs
 	$(CARGO) fmt --check
 	$(CARGO) clippy --locked --all-targets -- -D warnings
 	$(CARGO) clippy --locked --target wasm32-wasip2 --lib -- -D warnings

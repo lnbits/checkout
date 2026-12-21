@@ -408,15 +408,19 @@ const admin = {
       this.webhookResponse = message
       this.showWebhookResponse = true
     },
-    exportchargeCSV() {
-      return request({
-        action: 'ui.download_csv',
-        filename: 'charges.csv',
-        columns: this.chargesColumns.map(c => c.label),
-        rows: this.chargeLinks.map(r =>
-          this.chargesColumns.map(c => r[c.field] ?? '')
-        )
-      })
+    async exportchargeCSV() {
+      const files = chargeFiles(this.chargesColumns, this.chargeLinks)
+      for (const [index, file] of files.entries()) {
+        const result = await request({
+          action: 'ui.download_csv',
+          filename:
+            files.length === 1
+              ? 'charges.csv'
+              : 'charges-' + (index + 1) + '.csv',
+          ...file
+        })
+        if (result?.cancelled) break
+      }
     },
     async updateFiatRate(currency) {
       if (currency !== 'satoshis')

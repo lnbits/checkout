@@ -143,6 +143,11 @@
         "name": "rate",
         "visibility": "authenticated",
         "sync": false
+      },
+      {
+        "name": "download-qr",
+        "visibility": "public",
+        "sync": false
       }
     ]
   },
@@ -342,6 +347,22 @@
         "currency": "currency"
       },
       "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/charge/qr/{charge_id}/{kind}/{format}",
+      "export": "download-qr",
+      "auth": "public",
+      "path_params": {
+        "charge_id": "charge_id",
+        "kind": "kind",
+        "format": "format"
+      },
+      "ownerContext": {
+        "table": "charges",
+        "idParam": "charge_id"
+      },
+      "response_mode": "http"
     }
   ],
   "permissions": [
@@ -456,6 +477,10 @@
     {
       "id": "websocket.subscribe",
       "description": "Refresh the checkout on a change notification."
+    },
+    {
+      "id": "ext.download",
+      "description": "Download a payment QR for an active public charge as PNG or PDF."
     }
   ],
   "tags": [

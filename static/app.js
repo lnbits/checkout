@@ -1286,15 +1286,15 @@ const _hoisted_27 = {
   class: "text-center"
 }
 const _hoisted_28 = { class: "row justify-center q-mt-sm" }
-const _hoisted_29 = { class: "col-sm-10 col-md-8" }
+const _hoisted_29 = { class: "col-12 col-sm-10 col-md-8" }
 const _hoisted_30 = { class: "row justify-center q-mt-sm" }
-const _hoisted_31 = { class: "col-sm-10 col-md-8" }
+const _hoisted_31 = { class: "col-12 col-sm-10 col-md-8" }
 const _hoisted_32 = { class: "row justify-center" }
 const _hoisted_33 = { class: "col text-center" }
 const _hoisted_34 = ["href"]
 const _hoisted_35 = ["textContent"]
 const _hoisted_36 = { class: "row justify-center q-mt-md" }
-const _hoisted_37 = { class: "col-sm-10 col-md-8" }
+const _hoisted_37 = { class: "col-12 col-sm-10 col-md-8" }
 
 return function render(_ctx, _cache) {
   const _component_q_spinner = _resolveComponent("q-spinner")
@@ -1563,7 +1563,7 @@ return function render(_ctx, _cache) {
                                   _createVNode(_component_q_icon, {
                                     class: "fit",
                                     name: "block",
-                                    style: {"color":"#ccc","font-size":"21.4em"}
+                                    style: {"color":"#ccc","font-size":"min(21em, 60vw)"}
                                   })
                                 ]))
                               : (_openBlock(), _createElementBlock("div", _hoisted_27, [
@@ -1641,11 +1641,12 @@ return function render(_ctx, _cache) {
                                 _createElementVNode("div", _hoisted_28, [
                                   _createElementVNode("div", _hoisted_29, [
                                     _createVNode(_component_satspay_show_qr, {
+                                      "charge-id": _ctx.charge.id,
                                       "charge-amount": _ctx.charge.amount,
                                       type: 'uqr',
                                       value: _ctx.unifiedQR,
                                       href: _ctx.unifiedQR
-                                    }, null, 8 /* PROPS */, ["charge-amount", "value", "href"])
+                                    }, null, 8 /* PROPS */, ["charge-id", "charge-amount", "value", "href"])
                                   ])
                                 ])
                               ]),
@@ -1660,11 +1661,12 @@ return function render(_ctx, _cache) {
                                     _createElementVNode("div", _hoisted_30, [
                                       _createElementVNode("div", _hoisted_31, [
                                         _createVNode(_component_satspay_show_qr, {
+                                          "charge-id": _ctx.charge.id,
                                           "charge-amount": _ctx.charge.amount,
                                           type: 'ln',
                                           value: 'LIGHTNING:' + _ctx.charge.payment_request.toUpperCase(),
                                           href: 'lightning:' + _ctx.charge.payment_request
-                                        }, null, 8 /* PROPS */, ["charge-amount", "value", "href"])
+                                        }, null, 8 /* PROPS */, ["charge-id", "charge-amount", "value", "href"])
                                       ])
                                     ])
                                   ]),
@@ -1691,11 +1693,12 @@ return function render(_ctx, _cache) {
                                 _createElementVNode("div", _hoisted_36, [
                                   _createElementVNode("div", _hoisted_37, [
                                     _createVNode(_component_satspay_show_qr, {
+                                      "charge-id": _ctx.charge.id,
                                       "charge-amount": _ctx.charge.amount,
                                       type: 'btc',
                                       value: _ctx.charge.onchainaddress,
                                       href: 'bitcoin:' + _ctx.charge.onchainaddress
-                                    }, null, 8 /* PROPS */, ["charge-amount", "value", "href"])
+                                    }, null, 8 /* PROPS */, ["charge-id", "charge-amount", "value", "href"])
                                   ])
                                 ])
                               ]),
@@ -1728,10 +1731,10 @@ const _hoisted_5 = ["textContent"]
 const _hoisted_6 = ["textContent"]
 const _hoisted_7 = ["textContent"]
 const _hoisted_8 = { class: "row justify-center q-mb-sm" }
-const _hoisted_9 = { class: "col-all" }
+const _hoisted_9 = { class: "col-12 checkout-code" }
 const _hoisted_10 = ["onClick"]
 const _hoisted_11 = { class: "relative-position fit" }
-const _hoisted_12 = { class: "row items-center q-mt-lg" }
+const _hoisted_12 = { class: "row items-center q-mt-sm" }
 const _hoisted_13 = { class: "col text-center" }
 
 return function render(_ctx, _cache) {
@@ -1739,7 +1742,10 @@ return function render(_ctx, _cache) {
   const _component_q_icon = _resolveComponent("q-icon")
   const _component_q_responsive = _resolveComponent("q-responsive")
   const _component_q_btn = _resolveComponent("q-btn")
-  const _component_q_tooltip = _resolveComponent("q-tooltip")
+  const _component_q_item_section = _resolveComponent("q-item-section")
+  const _component_q_item = _resolveComponent("q-item")
+  const _component_q_list = _resolveComponent("q-list")
+  const _component_q_menu = _resolveComponent("q-menu")
 
   return (_openBlock(), _createElementBlock("div", null, [
     _createElementVNode("div", _hoisted_1, [
@@ -1782,7 +1788,7 @@ return function render(_ctx, _cache) {
         }, [
           _createVNode(_component_q_responsive, {
             ratio: 1,
-            class: "q-mx-md"
+            class: "q-ma-md"
           }, {
             default: _withCtx(() => [
               _createElementVNode("div", _hoisted_11, [
@@ -1791,7 +1797,7 @@ return function render(_ctx, _cache) {
                   "render-as": "svg",
                   value: _ctx.value,
                   size: 380,
-                  margin: 3,
+                  margin: 4,
                   level: "M",
                   class: "checkout-qr rounded-borders"
                 }, null, 8 /* PROPS */, ["value"]),
@@ -1816,31 +1822,68 @@ return function render(_ctx, _cache) {
           label: _ctx.$t('satspay.copy_address')
         }, null, 8 /* PROPS */, ["onClick", "label"]),
         _createVNode(_component_q_btn, {
-          icon: "content_copy",
           dense: "",
           flat: "",
+          icon: "download",
           color: "grey",
-          onClick: $event => (_ctx.utils.copyText(_ctx.value)),
-          "aria-label": "Copy QR text"
-        }, null, 8 /* PROPS */, ["onClick"]),
-        _createVNode(_component_q_btn, {
-          icon: "code",
-          dense: "",
-          flat: "",
-          color: "grey",
-          onClick: _ctx.copySvg,
-          "aria-label": "Copy SVG"
+          "aria-label": "Export QR"
         }, {
           default: _withCtx(() => [
-            _createVNode(_component_q_tooltip, null, {
-              default: _withCtx(() => [...(_cache[2] || (_cache[2] = [
-                _createTextVNode("Copy SVG for saving", -1 /* CACHED */)
-              ]))]),
+            _createVNode(_component_q_menu, { "auto-close": "" }, {
+              default: _withCtx(() => [
+                _createVNode(_component_q_list, null, {
+                  default: _withCtx(() => [
+                    _createVNode(_component_q_item, {
+                      clickable: "",
+                      onClick: $event => (_ctx.download('png'))
+                    }, {
+                      default: _withCtx(() => [
+                        _createVNode(_component_q_item_section, null, {
+                          default: _withCtx(() => [...(_cache[2] || (_cache[2] = [
+                            _createTextVNode("PNG", -1 /* CACHED */)
+                          ]))]),
+                          _: 1 /* STABLE */
+                        })
+                      ]),
+                      _: 1 /* STABLE */
+                    }, 8 /* PROPS */, ["onClick"]),
+                    _createVNode(_component_q_item, {
+                      clickable: "",
+                      onClick: $event => (_ctx.download('pdf'))
+                    }, {
+                      default: _withCtx(() => [
+                        _createVNode(_component_q_item_section, null, {
+                          default: _withCtx(() => [...(_cache[3] || (_cache[3] = [
+                            _createTextVNode("PDF", -1 /* CACHED */)
+                          ]))]),
+                          _: 1 /* STABLE */
+                        })
+                      ]),
+                      _: 1 /* STABLE */
+                    }, 8 /* PROPS */, ["onClick"]),
+                    _createVNode(_component_q_item, {
+                      clickable: "",
+                      onClick: _ctx.copySvg
+                    }, {
+                      default: _withCtx(() => [
+                        _createVNode(_component_q_item_section, null, {
+                          default: _withCtx(() => [...(_cache[4] || (_cache[4] = [
+                            _createTextVNode("Copy SVG", -1 /* CACHED */)
+                          ]))]),
+                          _: 1 /* STABLE */
+                        })
+                      ]),
+                      _: 1 /* STABLE */
+                    }, 8 /* PROPS */, ["onClick"])
+                  ]),
+                  _: 1 /* STABLE */
+                })
+              ]),
               _: 1 /* STABLE */
             })
           ]),
           _: 1 /* STABLE */
-        }, 8 /* PROPS */, ["onClick"])
+        })
       ])
     ])
   ]))
@@ -2309,6 +2352,108 @@ messages.fr = {
   }
 }
 
+// Match the limits of the LNbits CSV bridge. The parent quotes and neutralizes
+// cells, and asks the merchant to confirm each file separately.
+function chargeFiles(columns, charges) {
+  const size = value => new TextEncoder().encode(JSON.stringify(value)).length
+  const headers = columns.map(c => c.label)
+  const overhead = size({columns: headers, rows: []})
+  const files = []
+  let rows = []
+  let bytes = overhead
+  for (const charge of charges) {
+    const row = columns.map(c => String(charge[c.field] ?? ''))
+    const length = size(row)
+    if (length + overhead > 1048576)
+      throw new Error('Charge exceeds the CSV export size limit.')
+    if (
+      rows.length === 10000 ||
+      bytes + length + (rows.length ? 1 : 0) > 1048576
+    ) {
+      files.push({columns: headers, rows})
+      rows = []
+      bytes = overhead
+    }
+    bytes += length + (rows.length ? 1 : 0)
+    rows.push(row)
+  }
+  files.push({columns: headers, rows})
+  return files
+}
+
+// Admin themes remain local to the checkout. Apply individual properties so
+// the sandbox never needs a stylesheet, imports, images or external fonts.
+function checkoutTheme() {
+  let current
+  let rules = []
+  const changed = new Map()
+  function reset() {
+    for (const [el, original] of changed) {
+      for (const [name, value, priority] of original)
+        el.style.setProperty(name, value, priority)
+    }
+    changed.clear()
+  }
+  function apply(css) {
+    if (current !== css) {
+      reset()
+      current = css
+      rules = []
+      for (const [, selector, body] of (css || '').matchAll(
+        /([^{}]+)\{([^{}]*)\}/g
+      )) {
+        const styles = []
+        for (const declaration of body.split(';')) {
+          const i = declaration.indexOf(':')
+          if (i < 1) continue
+          const name = declaration.slice(0, i).trim().toLowerCase()
+          const value = declaration
+            .slice(i + 1)
+            .replace(/!\s*important\s*$/i, '')
+            .trim()
+          if (
+            /^(?:color|background(?:-color)?|font(?:-size|-family|-weight|-style)?|border(?:-(?:top|right|bottom|left))?(?:-radius|-width|-color|-style)?|(?:margin|padding)(?:-top|-right|-bottom|-left)?|box-shadow|text-shadow|text-align|line-height|letter-spacing|text-transform|text-decoration|word-spacing|white-space|overflow-wrap|--q-(?:primary|secondary|accent|positive|negative|warning|info))$/.test(
+              name
+            ) &&
+            CSS.supports(name.startsWith('--q-') ? 'color' : name, value)
+          )
+            styles.push([name, value])
+        }
+        if (styles.length) rules.push([selector.trim(), styles])
+      }
+    }
+    for (const el of changed.keys()) if (!el.isConnected) changed.delete(el)
+    for (const [selector, styles] of rules) {
+      let targets
+      try {
+        targets = document.querySelectorAll(selector)
+      } catch {
+        continue
+      }
+      for (const el of targets) {
+        if (
+          el !== document.body &&
+          (!el.closest('#checkout') || el.closest('.checkout-code'))
+        )
+          continue
+        if (!changed.has(el)) changed.set(el, [])
+        const original = changed.get(el)
+        for (const [name, value] of styles) {
+          if (!original.some(([key]) => key === name))
+            original.push([
+              name,
+              el.style.getPropertyValue(name),
+              el.style.getPropertyPriority(name)
+            ])
+          // Quasar colors and the host theme use important utility classes.
+          el.style.setProperty(name, value, 'important')
+        }
+      }
+    }
+  }
+  return {apply, reset}
+}
+
 const mapCharge = (obj, oldObj = {}) => {
   let charge = {...oldObj, ...obj}
   charge.displayUrl = ['/ext/checkout/', obj.id].join('')
@@ -2719,15 +2864,19 @@ const admin = {
       this.webhookResponse = message
       this.showWebhookResponse = true
     },
-    exportchargeCSV() {
-      return request({
-        action: 'ui.download_csv',
-        filename: 'charges.csv',
-        columns: this.chargesColumns.map(c => c.label),
-        rows: this.chargeLinks.map(r =>
-          this.chargesColumns.map(c => r[c.field] ?? '')
-        )
-      })
+    async exportchargeCSV() {
+      const files = chargeFiles(this.chargesColumns, this.chargeLinks)
+      for (const [index, file] of files.entries()) {
+        const result = await request({
+          action: 'ui.download_csv',
+          filename:
+            files.length === 1
+              ? 'charges.csv'
+              : 'charges-' + (index + 1) + '.csv',
+          ...file
+        })
+        if (result?.cancelled) break
+      }
     },
     async updateFiatRate(currency) {
       if (currency !== 'satoshis')
@@ -2779,6 +2928,7 @@ const utils = {
   }
 }
 function cashier(id, port) {
+  const theme = checkoutTheme()
   return {
     render: publicView,
     data: () => ({
@@ -2815,41 +2965,6 @@ function cashier(id, port) {
     },
     methods: {
       open: openPage,
-      // CSP permits applying individual style properties. Do not inject a stylesheet.
-      theme(css) {
-        if (!css || css === this.applied) return
-        this.applied = css
-        for (const [, selector, body] of css.matchAll(
-          /([^{}]+)\{([^{}]*)\}/g
-        )) {
-          let targets
-          try {
-            targets = document.querySelectorAll(selector.trim())
-          } catch {
-            continue
-          }
-          for (const target of targets) {
-            if (
-              !document.body.contains(target) ||
-              target.closest('.checkout-qr')
-            )
-              continue
-            for (const rule of body.split(';')) {
-              const split = rule.indexOf(':')
-              if (split < 1) continue
-              const name = rule.slice(0, split).trim()
-              const value = rule.slice(split + 1).trim()
-              if (
-                /^(?:color|background(?:-color)?|font(?:-size|-family|-weight|-style)?|border(?:-radius|-width|-color)?|margin|padding|box-shadow|text-shadow|text-align|line-height|letter-spacing|text-transform)$/.test(
-                  name
-                ) &&
-                CSS.supports(name, value)
-              )
-                target.style.setProperty(name, value)
-            }
-          }
-        }
-      },
       async poll() {
         if (this.busy) return
         this.busy = true
@@ -2869,7 +2984,7 @@ function cashier(id, port) {
           }
           this.charge = mapCharge(c)
           await this.$nextTick()
-          this.theme(c.style)
+          theme.apply(c.style)
           this.missing = false
         } catch {
           this.missing = !this.charge
@@ -2884,6 +2999,18 @@ function cashier(id, port) {
     },
     async mounted() {
       document.body.id = 'custom-css'
+      this.observer = new MutationObserver(records => {
+        if (
+          records.some(r =>
+            Array.from(r.addedNodes).some(n => n.nodeType === 1)
+          )
+        )
+          theme.apply(this.charge?.style)
+      })
+      this.observer.observe(document.querySelector('#checkout'), {
+        childList: true,
+        subtree: true
+      })
       port.addEventListener('message', this.changed)
       await this.poll()
       this.clock = setInterval(() => {
@@ -2899,6 +3026,8 @@ function cashier(id, port) {
       }).catch(error)
     },
     beforeUnmount() {
+      this.observer.disconnect()
+      theme.reset()
       clearInterval(this.timer)
       clearInterval(this.clock)
       clearTimeout(this.redirect)
@@ -2920,11 +3049,24 @@ async function start() {
   app.component('qrcode-vue', QrcodeVue.default)
   app.component('satspay-show-qr', {
     render: qrView,
-    props: ['chargeAmount', 'type', 'value', 'href'],
+    props: ['chargeId', 'chargeAmount', 'type', 'value', 'href'],
     data: () => ({utils}),
     methods: {
+      download(format) {
+        return call(
+          '/charge/qr/' +
+            encodeURIComponent(this.chargeId) +
+            '/' +
+            this.type +
+            '/' +
+            format
+        ).catch(error)
+      },
       copySvg() {
-        return utils.copyText(this.$refs.code.$el.outerHTML)
+        const svg = this.$refs.code.$el.cloneNode(true)
+        svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+        svg.removeAttribute('class')
+        return utils.copyText(svg.outerHTML)
       }
     },
     computed: {

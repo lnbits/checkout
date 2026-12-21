@@ -52,3 +52,23 @@ canvas {
     display: flow-root;
   }
 }
+.checkout-code {
+  max-width: 380px;
+}
+#custom-css .q-card .text-subtitle1 {
+  white-space: pre-wrap;
+}
+#custom-css .q-tab-panel {
+  background: transparent;
+}
+@media (max-width: 359px) {
+  #custom-css #checkout {
+    padding: 12px;
+  }
+  #custom-css #checkout > .row > div {
+    width: 100%;
+  }
+  #custom-css .q-tab {
+    padding: 0 6px;
+  }
+}
